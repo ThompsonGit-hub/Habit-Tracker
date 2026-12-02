@@ -122,6 +122,15 @@ const canSave = load.status === 'success' && selectedTagExists
             </option>
           ))}
         </select>
+        <div style={{ marginTop: '6px' }}>
+          <button
+            type="button"
+            onClick={retry}
+            disabled={load.status === 'loading'}
+          >
+            Обновить справочник
+          </button>
+        </div>
       </div>
 
       <div>

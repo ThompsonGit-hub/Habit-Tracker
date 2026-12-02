@@ -1,4 +1,5 @@
 import type { Tag } from '../types/tag'
+import { supabase } from '../lib/supabase'
 
 // Проверка одного объекта на соответствие типу Tag
 function isTag(value: unknown): value is Tag {
@@ -24,18 +25,20 @@ export function parseTags(value: unknown): Tag[] {
   return tags
 }
 
-const tagsUrl = `${import.meta.env.BASE_URL}demo/tags.json`
-
 export async function getTags(signal: AbortSignal): Promise<Tag[]> {
-  const response = await fetch(tagsUrl, {
-    signal,
-    cache: 'no-store',
-  })
-  
-  if (!response.ok) {
-    throw new Error(`Не удалось загрузить теги: HTTP ${response.status}`)
+  const { data, error } = await supabase
+    .from('habit_categories')
+    .select('id, name')
+    .order('name')
+    .abortSignal(signal)
+
+  if (signal.aborted) {
+    throw new DOMException('Запрос отменён', 'AbortError')
+  }
+
+  if (error) {
+    throw new Error(`Не удалось загрузить теги: ${error.message}`)
   }
   
-  const value: unknown = await response.json()
-  return parseTags(value)
+  return parseTags(data)
 }

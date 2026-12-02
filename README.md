@@ -28,3 +28,7 @@ npm run preview
 ЛР 4 — Загрузка справочника по HTTP
 
 Реализована загрузка справочника тегов из ${import.meta.env.BASE_URL}demo/tags.json через src/services/tags.ts (getTags, parseTags) и хук src/hooks/useTags.ts (useTags) с проверкой response.ok, рантайм-валидацией элементов и уникальности id, отменой запросов через AbortController при размонтировании или перезапуске, а также сохранением черновика формы при ошибках и повторных попытках.
+
+ЛР 5 — Схема данных и справочник в Supabase
+
+Справочник категорий загружается из PostgreSQL в Supabase через клиент src/lib/supabase.ts (VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY) и сервис src/services/tags.ts с кнопкой «Обновить справочник» и сохранением черновика. В БД описана схема таблиц (habit_categories, habits, checkins) с PK, FK, NOT NULL, CHECK и RLS (публичное чтение справочника; личные таблицы закрыты до ЛР 6), а основные записи привычек пока остаются локальными в памяти до перезагрузки страницы.
